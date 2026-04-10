@@ -27,8 +27,12 @@ function App() {
   };
 
   const handleAdd = async (title) => {
-    const newTask = await createTask(title);
-    setTasks((prev) => [newTask, ...prev]);
+    try {
+      const newTask = await createTask(title);
+      setTasks((prev) => [newTask, ...prev]);
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   const handleToggle = async (id, completed) => {
@@ -50,8 +54,12 @@ function App() {
   };
 
   const handleEdit = async (id, title) => {
-    const updated = await editTask(id, title);
-    setTasks((prev) => prev.map((t) => (t._id === id ? updated : t)));
+    try {
+      const updated = await editTask(id, title);
+      setTasks((prev) => prev.map((t) => (t._id === id ? updated : t)));
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   const completedCount = tasks.filter((t) => t.completed).length;
